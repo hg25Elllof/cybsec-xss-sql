@@ -1,0 +1,47 @@
+from flask import Flask, request, make_response, redirect
+from string import Template
+
+HOME_PAGE = Template("""<!DOCTYPE HTML> <html> <body> <h1> Home page </h1> <p> Hello, world for real this time! </p> <h3> Comments </h3> 
+                     <form action='/comment' method='post'><input type='text' name='author'></br><textarea name='body'></textarea><input type='submit' value='Submit'></form>
+                     <div> $comments </div> </body> </html>""")
+
+app = Flask(__name__)
+
+class Comment:
+    author: str = ""
+    body: str = ""
+    
+    def __init__(self, author: str, body: str):
+        self.author = author
+        self.body = body
+
+comments: list[Comment] = []
+
+@app.route("/")
+def home():
+    comments_html = ""
+    for comment in comments:
+        comments_html += f"<p><b>{comment.author}</b></p <p>{comment.body}</p>"
+        
+    return HOME_PAGE.substitute({"comments": comments_html})
+
+@app.route("/comment", methods=["GET"])
+def get_comment():
+    print("got the url")
+    # return "hello world!"
+    # comments_html = ""
+    # for comment in comments:
+    #     comments_html += f"<p><b>{comment.author}</>b</p <p>{comment.body}</p>"
+    return [comment_to_dictify.__dict__ for comment_to_dictify in comments]
+    return comments_html
+    
+@app.route("/comment", methods=["POST"])
+def post_comment():
+    print("posted the url") 
+    print(request.origin)
+    print(request.form)
+    
+
+    comments.append(Comment(request.form["author"], request.form["body"]))
+   
+    return redirect("/", 302)
