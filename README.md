@@ -1,9 +1,41 @@
+## Creating a python virtual environment
+
+```bash
 python -m venv
+```
 
-./venc/Scripts/activate
+## Activating python virtual environment
 
+### Windows
+
+```bash
+./venv/Scripts/activate
+```
+
+### Linux
+
+```bash
+source ./venv/bin/activate
+```
+
+## Installing requirements
+
+```bash
 pip install -r requirements.txt
+```
 
+## Updating requirements
+
+```bash
 pip freeze > requirements.txt
+```
 
-flask --app hello run
+## Running examples
+
+```bash
+flask --app xss1 run
+```
+
+```bash
+flask --app xss1 run --host=0.0.0.0
+```
