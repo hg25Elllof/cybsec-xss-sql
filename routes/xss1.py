@@ -1,11 +1,16 @@
-from flask import Blueprint, request, make_response, redirect
+from flask import Blueprint, request, make_response, redirect, stream_template, render_template
 from string import Template
 
-HOME_PAGE = Template("""<!DOCTYPE HTML> <html> <body> <h1> Home page </h1> <p> Hello, world for real this time! </p> <h3> Comments </h3> 
-                     <form action='/comment' method='post'><input type='text' name='author'></br><textarea name='body'></textarea><input type='submit' value='Submit'></form>
-                     <div> $comments </div> </body> </html>""")
+# HOME_PAGE = Template("""<!DOCTYPE HTML> <html> <body> <h1> Home page </h1> <p> Hello, world for real this time! </p> <h3> Comments </h3> 
+#                      <form action='/comment' method='post'><input type='text' name='author'></br><textarea name='body'></textarea><input type='submit' value='Submit'></form>
+#                      <div> $comments </div> </body> </html>""")
 
-xss1_blueprint = Blueprint("xss1", __name__, "/xss1")
+HOME_PAGE = ""
+
+with open("templates/website.html", "r") as website_html:
+    HOME_PAGE = website_html.read()
+
+xss1_blueprint = Blueprint("xss1", __name__, url_prefix="/xss1")
 
 class Comment:
     author: str = ""
@@ -22,8 +27,10 @@ def home():
     comments_html = ""
     for comment in comments:
         comments_html += f"<p><b>{comment.author}</b></p <p>{comment.body}</p>"
-        
-    return HOME_PAGE.substitute({"comments": comments_html})
+    print(__name__)
+    # return render_template("website.html", comments = comments_html)
+    # return HOME_PAGE.substitute({"comments": comments_html})
+    return HOME_PAGE.replace("$comments", comments_html)
 
 @xss1_blueprint.route("/comment", methods=["GET"])
 def get_comment():

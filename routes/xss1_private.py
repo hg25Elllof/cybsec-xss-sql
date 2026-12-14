@@ -1,11 +1,11 @@
-from flask import Blueprint, request, make_response, redirect
+from flask import Blueprint, request, make_response, redirect, render_template
 from string import Template
 
 HOME_PAGE = Template("""<!DOCTYPE HTML> <html> <body> <h1> Home page </h1> <p> Hello, world for real this time! </p> <h3> Comments </h3> 
                      <form action='/comment' method='post'><input type='text' name='author'></br><textarea name='body'></textarea><input type='submit' value='Submit'></form>
                      <div> $comments </div> </body> </html>""")
 
-xss1_blueprint_private = Blueprint("xss1-private", __name__, "/xss1-private")
+xss1_blueprint_private = Blueprint("xss1-private", __name__, url_prefix="/xss1-private")
 
 class Comment:
     author: str = ""
@@ -22,8 +22,10 @@ def home():
     comments_html = ""
     for comment in comments:
         comments_html += f"<p><b>{comment.author}</b></p <p>{comment.body}</p>"
+
+    return render_template("website.html")
         
-    return HOME_PAGE.substitute({"comments": comments_html})
+    # return HOME_PAGE.substitute({"comments": comments_html})
 
 @xss1_blueprint_private.route("/comment", methods=["GET"])
 def get_comment():

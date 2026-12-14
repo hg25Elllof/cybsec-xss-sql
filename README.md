@@ -33,7 +33,7 @@ pip freeze > requirements.txt
 ## Running examples
 
 ```bash
-flask --app xss1 run
+flask --app main run --debug
 ```
 
 ```bash
