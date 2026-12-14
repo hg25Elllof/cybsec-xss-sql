@@ -37,5 +37,5 @@ flask --app xss1 run
 ```
 
 ```bash
-flask --app xss1 run --host=0.0.0.0
+flask --app main run --host=0.0.0.0 --debug
 ```

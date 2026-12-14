@@ -1,11 +1,11 @@
-from flask import Flask, request, make_response, redirect
+from flask import Blueprint, request, make_response, redirect
 from string import Template
 
 HOME_PAGE = Template("""<!DOCTYPE HTML> <html> <body> <h1> Home page </h1> <p> Hello, world for real this time! </p> <h3> Comments </h3> 
                      <form action='/comment' method='post'><input type='text' name='author'></br><textarea name='body'></textarea><input type='submit' value='Submit'></form>
                      <div> $comments </div> </body> </html>""")
 
-app = Flask(__name__)
+xss1_blueprint_private = Blueprint("xss1-private", __name__, "/xss1-private")
 
 class Comment:
     author: str = ""
@@ -17,7 +17,7 @@ class Comment:
 
 comments: list[Comment] = []
 
-@app.route("/")
+@xss1_blueprint_private.route("/")
 def home():
     comments_html = ""
     for comment in comments:
@@ -25,7 +25,7 @@ def home():
         
     return HOME_PAGE.substitute({"comments": comments_html})
 
-@app.route("/comment", methods=["GET"])
+@xss1_blueprint_private.route("/comment", methods=["GET"])
 def get_comment():
     print("got the url")
     # return "hello world!"
@@ -35,7 +35,7 @@ def get_comment():
     return [comment_to_dictify.__dict__ for comment_to_dictify in comments]
     return comments_html
     
-@app.route("/comment", methods=["POST"])
+@xss1_blueprint_private.route("/comment", methods=["POST"])
 def post_comment():
     print("posted the url") 
     print(request.origin)
@@ -45,3 +45,7 @@ def post_comment():
     comments.append(Comment(request.form["author"], request.form["body"]))
    
     return redirect("/", 302)
+
+@xss1_blueprint_private.route("/reset")
+def reset_comments():
+    return ""
