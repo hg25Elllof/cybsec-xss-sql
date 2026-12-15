@@ -10,46 +10,61 @@
         <textarea name='body' id="body"></textarea>
         <input type='submit' value='Submit'></form>
     <div id="comments"> $comments </div>
-</body>
-
-<script>
-    console.log(window.location.href)
-
+    </body>
+    <script>
+        console.log(window.location.href)
     
-    if (window.location.href.includes("private")) {
-        console.log("This is a private session")
         
-
-        comments = localStorage.getItem("comments") || []
-        
-        function postComment() {
-            console.log(comments);
+        if (window.location.href.includes("private")) {
+            console.log("This is a private session")
             
-        }
-
-        const formElement = document.querySelector("form")
-        const titleInput = document.querySelector("#title")
-        const bodyInput = document.querySelector("#body")
-        const commentsElement = document.querySelector("#comments")
-
-        formElement.action = ""
-        formElement.method = ""
-        formElement.addEventListener("submit", (event) => {
-            event.preventDefault()
-            console.log(event)
+            // localStorage.clear()
+    
+            // console.log(localStorage.getItem("comments"))
+            comments = JSON.parse(localStorage.getItem("comments")) || []
+    
+            console.log(typeof comments)
             console.log(comments)
-            comments.push({title: titleInput.textContent, body: bodyInput.textContent})
-            localStorage.setItem("comments", comments)
-        })
-
-        console.log(comments)
-
-        comments.forEach(com => {
-            const newCommentContainer = document.createElement("div")
-            newCommentContainer.appendChild(document.createElement("h1", {textContent: com.title}))
-            // commentsElement.appendChild(new DivNo)
-        });
-    }
-</script>
-
-</html>
+            
+            function postComment() {
+                console.log(comments);
+                
+            }
+    
+            const formElement = document.querySelector("form")
+            const titleInput = document.querySelector("#title")
+            const bodyInput = document.querySelector("#body")
+            const commentsElement = document.querySelector("#comments")
+    
+            formElement.action = ""
+            formElement.method = ""
+            formElement.addEventListener("submit", (event) => {
+                event.preventDefault()
+                console.log(event)
+                comments.push({title: titleInput.value, body: bodyInput.value})
+                console.log(comments)
+                localStorage.setItem("comments", JSON.stringify(comments))
+                console.log(localStorage.getItem("comments"))
+            })
+    
+            console.log(comments)
+    
+            comments.forEach(com => {
+                console.log(com, com.title)
+                const newCommentContainer = document.createElement("div")
+                const title = document.createElement("h1")
+                const body = document.createElement("p")
+                
+                title.innerHTML = com.title
+                body.innerHTML = com.body
+                
+                newCommentContainer.appendChild(title)
+                newCommentContainer.appendChild(body)
+                commentsElement.appendChild(newCommentContainer)
+                
+            });
+        }
+    </script>
+    
+    
+    </html>
