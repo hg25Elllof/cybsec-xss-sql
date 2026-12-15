@@ -1,0 +1,55 @@
+<!DOCTYPE HTML>
+<html>
+
+<body>
+    <h1> Home page </h1>
+    <p> Hello, world for real this time! </p>
+    <h3> Comments </h3>
+    <form action='/xss1/comment' method='post'>
+        <input type='text' name='author' id="title"></br>
+        <textarea name='body' id="body"></textarea>
+        <input type='submit' value='Submit'></form>
+    <div id="comments"> $comments </div>
+</body>
+
+<script>
+    console.log(window.location.href)
+
+    
+    if (window.location.href.includes("private")) {
+        console.log("This is a private session")
+        
+
+        comments = localStorage.getItem("comments") || []
+        
+        function postComment() {
+            console.log(comments);
+            
+        }
+
+        const formElement = document.querySelector("form")
+        const titleInput = document.querySelector("#title")
+        const bodyInput = document.querySelector("#body")
+        const commentsElement = document.querySelector("#comments")
+
+        formElement.action = ""
+        formElement.method = ""
+        formElement.addEventListener("submit", (event) => {
+            event.preventDefault()
+            console.log(event)
+            console.log(comments)
+            comments.push({title: titleInput.textContent, body: bodyInput.textContent})
+            localStorage.setItem("comments", comments)
+        })
+
+        console.log(comments)
+
+        comments.forEach(com => {
+            const newCommentContainer = document.createElement("div")
+            newCommentContainer.appendChild(document.createElement("h1", {textContent: com.title}))
+            // commentsElement.appendChild(new DivNo)
+        });
+    }
+</script>
+
+</html>

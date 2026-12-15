@@ -1,4 +1,5 @@
 from flask import Blueprint, request, make_response, redirect, stream_template, render_template
+from flask.cli import with_appcontext
 from string import Template
 
 # HOME_PAGE = Template("""<!DOCTYPE HTML> <html> <body> <h1> Home page </h1> <p> Hello, world for real this time! </p> <h3> Comments </h3> 
@@ -7,10 +8,10 @@ from string import Template
 
 HOME_PAGE = ""
 
-with open("templates/website.html", "r") as website_html:
+with open("templates/comments.html", "r") as website_html:
     HOME_PAGE = website_html.read()
 
-xss1_blueprint = Blueprint("xss1", __name__, url_prefix="/xss1")
+xss1_blueprint = Blueprint("xss1", __name__, url_prefix="/xss1", cli_group="comments")
 
 class Comment:
     author: str = ""
@@ -21,6 +22,11 @@ class Comment:
         self.body = body
 
 comments: list[Comment] = []
+
+@xss1_blueprint.cli.command("clear")
+@with_appcontext
+def clear_comments():
+    comments = []
 
 @xss1_blueprint.route("/")
 def home():
@@ -51,4 +57,4 @@ def post_comment():
 
     comments.append(Comment(request.form["author"], request.form["body"]))
    
-    return redirect("/", 302)
+    return redirect("/xss1/", 302)
