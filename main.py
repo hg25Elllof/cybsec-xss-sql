@@ -4,6 +4,7 @@ from routes.xss1_private import xss1_blueprint_private
 from flask_apscheduler import APScheduler
 import threading
 from math import ceil
+from dotenv import load_dotenv
 
 LEAKY_BUCKET_LEAK_INTERVAL = 5
 LEAKY_BUCKET_LEAK_AMOUNT = 2
@@ -16,7 +17,7 @@ requests_by_ip_address = {}
 
 print("This ran at some point")
 
-
+load_dotenv()
 app = Flask(__name__)
 
 scheduler = APScheduler()

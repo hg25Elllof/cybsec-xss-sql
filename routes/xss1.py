@@ -1,6 +1,7 @@
 from flask import Blueprint, request, make_response, redirect, stream_template, render_template
 from flask.cli import with_appcontext
 from string import Template
+from os import getenv
 
 # HOME_PAGE = Template("""<!DOCTYPE HTML> <html> <body> <h1> Home page </h1> <p> Hello, world for real this time! </p> <h3> Comments </h3> 
 #                      <form action='/comment' method='post'><input type='text' name='author'></br><textarea name='body'></textarea><input type='submit' value='Submit'></form>
@@ -23,10 +24,10 @@ class Comment:
 
 comments: list[Comment] = []
 
-@xss1_blueprint.cli.command("clear")
-@with_appcontext
-def clear_comments():
-    comments = []
+# @xss1_blueprint.cli.command("clear")
+# @with_appcontext
+# def clear_comments():
+#     comments = []
 
 @xss1_blueprint.route("/")
 def home():
@@ -58,3 +59,11 @@ def post_comment():
     comments.append(Comment(request.form["author"], request.form["body"]))
    
     return redirect("/xss1/", 302)
+
+@xss1_blueprint.route("/clear", methods=["POST"])
+def clear_comments():
+    print(request.form["KEY"])
+    if request.form["KEY"] == getenv("RESET_KEY"):
+        comments = []
+        return "Success.", 200
+    return "No access.", 401
