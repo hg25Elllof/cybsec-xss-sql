@@ -64,6 +64,7 @@ def post_comment():
 def clear_comments():
     print(request.form["KEY"])
     if request.form["KEY"] == getenv("RESET_KEY"):
+        global comments
         comments = []
         return "Success.", 200
     return "No access.", 401

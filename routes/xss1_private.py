@@ -64,5 +64,7 @@ def post_comment():
 
 @xss1_blueprint_private.route("/reset")
 def reset_comments():
-    request.cookies.clear()
-    return render_template("private-reset")
+    # request.cookies.clear()
+    reset_response = make_response(render_template("private-reset.html"))
+    reset_response.set_cookie("comments", "")
+    return reset_response
