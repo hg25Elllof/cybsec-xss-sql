@@ -12,6 +12,13 @@
     <div id="comments"> $comments </div>
     </body>
     <script>
+        if (window.location.href.includes("private")) {
+            const formElement = document.querySelector("form")
+            formElement.action = "/xss1-private/comment"
+            console.log(formElement.action)
+        }
+    </script>
+    <!-- <script>
         console.log(window.location.href)
     
         
@@ -64,7 +71,7 @@
                 
             });
         }
-    </script>
+    </script> -->
     
     
     </html>
