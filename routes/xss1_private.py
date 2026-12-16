@@ -2,9 +2,9 @@ from flask import Blueprint, request, make_response, redirect, render_template, 
 from string import Template
 from json import loads, dumps
 
-HOME_PAGE = Template("""<!DOCTYPE HTML> <html> <body> <h1> Home page </h1> <p> Hello, world for real this time! </p> <h3> Comments </h3> 
-                     <form action='/comment' method='post'><input type='text' name='author'></br><textarea name='body'></textarea><input type='submit' value='Submit'></form>
-                     <div> $comments </div> </body> </html>""")
+# HOME_PAGE = Template("""<!DOCTYPE HTML> <html> <body> <h1> Home page </h1> <p> Hello, world for real this time! </p> <h3> Comments </h3> 
+#                      <form action='/comment' method='post'><input type='text' name='author'></br><textarea name='body'></textarea><input type='submit' value='Submit'></form>
+#                      <div> $comments </div> </body> </html>""")
 
 HOME_PAGE = ""
 
@@ -20,8 +20,8 @@ def home():
     print(request.cookies.get("comments"))
 
     if request.cookies.get("comments"):
-        for comment in loads(request.cookies.get("comments")):
-            comments_html += f"<p><b>{comment["author"]}</b></p <p>{comment["body"]}</p>"
+        for comment in loads(str(request.cookies.get("comments"))):
+            comments_html += f"<p><b>{comment['author']}</b></p <p>{comment['body']}</p>"
 
     return HOME_PAGE.replace("$comments", comments_html)
         
@@ -46,7 +46,7 @@ def post_comment():
     comments = []
     
     if request.cookies.get("comments"):
-        comments = loads(request.cookies.get("comments"))
+        comments = loads(str(request.cookies.get("comments")))
         print(comments)
     
     comments.append({"author": request.form["author"], "body": request.form["body"]})
