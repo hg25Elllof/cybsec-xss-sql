@@ -20,6 +20,8 @@ print("This ran at some point")
 load_dotenv()
 app = Flask(__name__)
 
+app.config["MAX_CONTENT_LENGTH"] = 10000
+
 scheduler = APScheduler()
 scheduler.init_app(app)
 scheduler.start()
@@ -60,7 +62,8 @@ def handle_bucket():
     
 @app.before_request
 def deny_lengthy():
-    for form_value in request.form.values():
+    # for form_value in request.form.values():
         # print(form_value, len(form_value))
-        if len(form_value) > 10_000:
-            return render_template("comment-too-large.html"), 413
+        # if len(form_value) > 10_000:
+    if request.content_length is not None and request.content_length > 10000:
+        return render_template("comment-too-large.html"), 413
