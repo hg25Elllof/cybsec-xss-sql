@@ -55,10 +55,14 @@ def post_comment():
     print(request.origin)
     print(request.form)
     
+    
+    
 
     comments.append(Comment(request.form["author"], request.form["body"]))
    
-    return redirect("/xss1/", 302)
+    post_response = redirect("/xss1/", 302)
+   
+    return post_response
 
 @xss1_blueprint.route("/clear", methods=["POST"])
 def clear_comments():

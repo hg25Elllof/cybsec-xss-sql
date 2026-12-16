@@ -57,3 +57,8 @@ def handle_bucket():
     
     if new_bucket_amount > LEAKY_BUCKET_THRESHOLD:
         return f"You have sent too many requests. Wait {ceil((new_bucket_amount - LEAKY_BUCKET_THRESHOLD) / LEAKY_BUCKET_LEAK_AMOUNT) * LEAKY_BUCKET_LEAK_INTERVAL} seconds.", 429
+    
+@app.before_request
+def deny_lengthy():
+    for form_value in request.form.keys():
+        print(form_value, len(form_value))
