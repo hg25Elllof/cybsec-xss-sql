@@ -60,5 +60,7 @@ def handle_bucket():
     
 @app.before_request
 def deny_lengthy():
-    for form_value in request.form.keys():
+    for form_value in request.form.values():
         print(form_value, len(form_value))
+        if len(form_value) > 10_000:
+            return "Your comment is too long.", 413
