@@ -63,4 +63,4 @@ def deny_lengthy():
     for form_value in request.form.values():
         # print(form_value, len(form_value))
         if len(form_value) > 10_000:
-            return "Your comment is too long.", 413
+            return render_template("comment-too-large.html"), 413
